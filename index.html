@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinguaLab – Practice English with AI</title>
+  <meta name="description" content="Scenario-based English practice with AI conversations. Daily English and Workplace English." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>LinguaLab</div>
+        <span class="pill">AI English Practice</span>
+      </div>
+      <div class="row">
+        <input id="studentName" class="input" placeholder="Your name (for points & streak)" />
+        <button class="btn secondary" id="saveNameBtn">Save</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="card pad">
+        <h1>Practice real-life English with AI</h1>
+        <p class="sub">Pick a scenario, practice for ~10 minutes, and mark it completed to earn points. Keep your streak going!</p>
+
+        <div class="stats">
+          <div class="stat"><div class="big" id="points">0</div><div class="cap">Points</div></div>
+          <div class="stat"><div class="big" id="streak">0</div><div class="cap">Day Streak</div></div>
+          <div class="stat"><div class="big" id="completed">0</div><div class="cap">Scenarios Done</div></div>
+        </div>
+
+        <div style="margin-top:16px">
+          <div class="progress" aria-label="Level progress"><span id="levelBar" style="width:0%"></span></div>
+          <div class="row" style="justify-content:space-between; margin-top:8px;">
+            <span class="notice">Level <b id="level">1</b></span>
+            <span class="notice">Next level at <b id="nextLevelAt">100</b> pts</span>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="row">
+            <button class="btn" id="resumeBtn">Resume last scenario</button>
+            <button class="btn ghost" id="resetBtn" title="Reset local progress only">Reset progress</button>
+          </div>
+          <span class="notice">Progress is saved on this device only (MVP). Use HTTPS + Chrome for mic.</span>
+        </div>
+      </div>
+
+      <!-- Challenges -->
+      <div class="card pad">
+        <h3 style="margin:6px 0 10px">Challenges</h3>
+        <div id="challenges" class="panel" style="gap:10px">
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <b>Daily</b>: Finish any scenario <span class="soft">(bonus +20)</span>
+            </div>
+            <div id="dailyStatus" class="pill">Not done</div>
+          </div>
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <b>Weekly</b>: Complete 5 different scenarios <span class="soft">(bonus +100)</span>
+            </div>
+            <div id="weeklyStatus" class="pill">0 / 5</div>
+          </div>
+          <div class="soft">Bonuses are added automatically when you click “Mark Completed”.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scenarios">
+    <div class="container">
+      <div class="section-title"><h2 style="margin:0">Daily English (5)</h2></div>
+      <div class="grid">
+        <div class="card scenario" data-scenario="ordering">
+          <div class="thumb">🍝</div>
+          <h3>Ordering Food</h3>
+          <p>Order food & drinks, ask for recommendations, confirm the bill.</p>
+        </div>
+        <div class="card scenario" data-scenario="appointment">
+          <div class="thumb">📅</div>
+          <h3>Making an Appointment</h3>
+          <p>Book, confirm or reschedule a clinic/salon/business appointment.</p>
+        </div>
+        <div class="card scenario" data-scenario="telephone">
+          <div class="thumb">📞</div>
+          <h3>Telephone Talk</h3>
+          <p>Ask for someone, clarify on a bad line, confirm details.</p>
+        </div>
+        <div class="card scenario" data-scenario="travel">
+          <div class="thumb">✈️</div>
+          <h3>Travel</h3>
+          <p>Flights, hotels, baggage, cancellations, itinerary & changes.</p>
+        </div>
+        <div class="card scenario" data-scenario="smalltalks">
+          <div class="thumb">💬</div>
+          <h3>Small Talks</h3>
+          <p>Open questions, reconnect, light topics, polite closing.</p>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:26px;"><h2 style="margin:0">Workplace English (5)</h2></div>
+      <div class="grid">
+        <div class="card scenario" data-scenario="interview">
+          <div class="thumb">💼</div>
+          <h3>Interview</h3>
+          <p>STAR answers, strengths, value-add, pressure & mistakes.</p>
+        </div>
+        <div class="card scenario" data-scenario="negotiating">
+          <div class="thumb">🤝</div>
+          <h3>Negotiating</h3>
+          <p>Proposals, counters, meet-in-the-middle, polite rejection.</p>
+        </div>
+        <div class="card scenario" data-scenario="networking">
+          <div class="thumb">🧑‍🤝‍🧑</div>
+          <h3>Networking</h3>
+          <p>Open questions, highlights, plans, swap contacts.</p>
+        </div>
+        <div class="card scenario" data-scenario="presentation">
+          <div class="thumb">🎤</div>
+          <h3>Presentation (Signposting)</h3>
+          <p>Openers, transitions, examples, clear close.</p>
+        </div>
+        <div class="card scenario" data-scenario="prospects">
+          <div class="thumb">📈</div>
+          <h3>Talking to Prospects</h3>
+          <p>Discovery, objections, and next steps with a buyer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal with embedded Voiceflow -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <header>
+        <div class="container hdr">
+          <div class="hdr-left">
+            <strong id="modalTitle">Scenario</strong>
+            <span id="scenarioBadge" class="pill"></span>
+            <span id="timer" class="timer">10:00</span>
+          </div>
+          <div class="row">
+            <button class="btn secondary" id="closeModalBtn">Close</button>
+            <button class="btn" id="markCompleteBtn" disabled title="Enabled after practice time">Mark Completed</button>
+          </div>
+        </div>
+      </header>
+      <div class="body">
+        <iframe id="vfFrame" src="about:blank" allow="microphone; clipboard-read; clipboard-write;" title="Voiceflow Chat"></iframe>
+      </div>
+      <footer>
+        <span class="soft">Tip: If the mic is missing, check browser permissions.</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast + Confetti -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <footer class="site">
+    <div class="container">Built as an MVP for English centers. © <span id="year"></span> LinguaLab.</div>
+  </footer>
+
+  <script defer src="./app.js"></script>
+</body>
+</html>
